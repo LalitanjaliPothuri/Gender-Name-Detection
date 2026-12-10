@@ -67,19 +67,3 @@ bash
 curl -X POST http://localhost:8000/predict \
      -H "Content-Type: application/json" \
      -d '{"name": "Priya"}'
-# {"name": "Priya", "gender": "Female"}
-Screenshots
-
-See the Output/ folder for screenshots of the web app and the script output.
-
-Limitations
-Very small dataset: There are only 30 names, so the model has seen very few patterns.
-No held-out test set: accuracy.py scores the model on the same names it was trained on. A decision tree can memorize these, so the score doesn't show how well it handles new names. To get a real estimate, hold out some names with train_test_split or use cross-validation.
-Binary labels only: The dataset has only Male and Female. Many names are used for more than one gender, and the model can't express that.
-Culture-specific: Name patterns vary a lot across languages and regions. Results for names unlike those in the dataset will be unreliable.
-Possible improvements
-Use a larger, more varied dataset of names, for example public baby-name records.
-Evaluate on a proper train/test split or with k-fold cross-validation.
-Try other models, such as Logistic Regression, Naive Bayes or Random Forest, and tune their settings.
-Add features such as the last letter, the first letter or the name length.
-Return a confidence score along with the label.
